@@ -113,8 +113,9 @@ dotnet run --project samples/Alethic.Epicor.Kinetic.Sample -- get api/swagger/v2
 
 ## Build and release rules
 
-- Every build of `main` or `develop` pushes to GitHub Packages. A tag additionally creates the GitHub release and
-  pushes to nuget.org, which cannot be undone - so a tag is the release.
+- A tag creates the GitHub release and pushes to nuget.org, which cannot be undone - so a tag is the release. A run
+  of the workflow by hand with `publish` checked does the same for its commit, creating the tag if it does not exist.
+  Other builds publish nothing.
 - Add a new test project by adding `TestTarget` items to `src/dist-tests/dist-tests.csproj` and, if its target
   frameworks differ, matrix entries to the workflow. Add a new package by adding a `PackageProjectReference` to
   `src/dist-nuget/dist-nuget.csproj`.

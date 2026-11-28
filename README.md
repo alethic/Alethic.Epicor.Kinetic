@@ -21,9 +21,8 @@ built on those generic clients.
 ## Build
 
 `.github/workflows/Alethic.Epicor.Kinetic.yml` builds the outer dist project, runs the published tests on Windows and Linux
-for net10.0 plus net48 on Windows, and publishes: every build of `main` or `develop` goes to GitHub Packages, and a
-tag additionally creates the GitHub release and pushes to nuget.org. Versions come from GitVersion. The same build
-runs locally with:
+for net10.0 plus net48 on Windows, and publishes: a tag, or a run by hand with `publish` checked, creates the GitHub
+release and pushes to nuget.org. Versions come from GitVersion. The same build runs locally with:
 
 ```bash
 dotnet msbuild /m /p:Configuration=Release Alethic.Epicor.Kinetic.dist.msbuildproj
